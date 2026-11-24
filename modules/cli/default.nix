@@ -6,6 +6,7 @@
     ./kitty
     ./pferd
     ./scripts
+    ./zellij
     ./misc-cli.nix
   ];
 }
