@@ -8,6 +8,7 @@
       inputs,
       host,
       pkgs,
+      lib,
       ...
     }: {
       home.packages = with pkgs; [
@@ -54,6 +55,29 @@
             end
           end
 
+          -- FIXME: Use this instead once possible
+          --vim.o.packlockfile = vim.fs.joinpath(bstrap_dir, "nvim-pack-lock.json")
+          do
+            local config_pack_lock = vim.fs.joinpath(vim.fn.stdpath("config") --[[@as string]], "nvim-pack-lock.json")
+            local bstrap_pack_lock = vim.fs.joinpath(bstrap_dir, "nvim-pack-lock.json")
+
+            ---@param err string
+            local function notify_err(err)
+              vim.defer_fn(function()
+                vim.notify(err, vim.log.levels.WARN)
+              end, 100)
+            end
+
+            local config_pack_lock_real = vim.uv.fs_realpath(config_pack_lock)
+            local bstrap_pack_lock_real, err1 = vim.uv.fs_realpath(bstrap_pack_lock)
+
+            if err1 then
+              notify_err("Failed to resolve '" .. bstrap_pack_lock .. "'\n" .. err1)
+            elseif config_pack_lock_real ~= bstrap_pack_lock_real then
+              notify_err("'" .. config_pack_lock .. "'\nshould link to\n'" .. bstrap_pack_lock)
+            end
+          end
+
           vim.opt.rtp:prepend(bstrap_dir)
           require("bootstrap.enter").enter_auto_build("${configLib}", bstrap_dir)
         ''
@@ -62,6 +86,11 @@
           vim.opt.rtp:prepend("${inputs.nvim-config}") -- the flake dir contains the lua/ dir
           require("bootstrap.enter").enter_fixed("${configLib}")
         '';
+
+      # FIXME: Use vim.o.packlockfile instead once possible
+      xdg.configFile."nvim/nvim-pack-lock.json" = lib.mkIf (!host.bootstrapNvim) {
+        source = "${inputs.nvim-config}/nvim-pack-lock.json";
+      };
     };
   };
 }
