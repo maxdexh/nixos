@@ -4,7 +4,7 @@
       nixos.user = {
         isNormalUser = true;
         extraGroups = lib.mkForce []; # no wheel
-        initialPassword = "";
+        initialPassword = "a";
       };
     };
 
@@ -38,10 +38,26 @@
           };
           cores = 4;
           memorySize = 8192; # 8 GiB
+          forwardPorts = [
+            {
+              from = "host";
+              host.port = 8888;
+              guest.port = 22;
+            }
+          ];
         };
       };
     in {
       services.qemuGuest.enable = true;
+
+      services.openssh = {
+        enable = true;
+        settings = {
+          PasswordAuthentication = true;
+          PermitRootLogin = "no";
+          AllowUsers = ["max"];
+        };
+      };
 
       virtualisation.vmVariantWithBootLoader = lib.mkMerge [
         {
