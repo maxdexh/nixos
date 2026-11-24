@@ -23,12 +23,8 @@
       };
     };
 
-    nixos = {
-      config,
-      host,
-      ...
-    }: {
-      nix.settings.trusted-users = map (user: config.users.users.${user.username}.name) (builtins.attrValues host.users);
+    nixos = {...}: {
+      nix.settings.trusted-users = ["@wheel" "root"];
 
       nix.channel.enable = false;
     };
