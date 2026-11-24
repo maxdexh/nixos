@@ -59,6 +59,7 @@
         ''
         # lua
         else ''
+          vim.opt.rtp:prepend("${inputs.nvim-config}") -- the flake dir contains the lua/ dir
           require("bootstrap.enter").enter_fixed("${configLib}")
         '';
     };
