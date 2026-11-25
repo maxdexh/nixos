@@ -9,7 +9,6 @@
     }: {
       home.packages = with pkgs; [
         rustup
-        gdb
         gcc
       ];
       # NOTE: This is like home.sessionVariables (passed via .profile), which might not work outside of shells
