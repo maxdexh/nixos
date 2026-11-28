@@ -19,6 +19,8 @@
         # FIXME: Brave is currently removed from nixpkgs; use brave-origin once it becomes available again?
         unstable.brave-origin
         discord
+
+        libreoffice
       ];
 
       programs.thunderbird = {
