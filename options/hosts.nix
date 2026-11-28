@@ -96,6 +96,7 @@ modArgs @ {
         {
           # Read before migrating
           # https://nix-community.github.io/home-manager/release-notes/release-notes.html
+          # TODO: Consider moving this to host config long-term
           home.stateVersion = "26.05";
         }
       ];

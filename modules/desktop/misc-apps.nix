@@ -16,8 +16,6 @@
       home.packages = with pkgs; [
         vlc
 
-        xournalpp
-
         # FIXME: Brave is currently removed from nixpkgs; use brave-origin once it becomes available again?
         unstable.brave-origin
         discord

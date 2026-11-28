@@ -24,6 +24,9 @@
       layout = "us";
       variant = "altgr-intl";
     };
+    hm.shared.module = {pkgs, ...}: {
+      home.packages = [pkgs.xournalpp];
+    };
 
     # nixConfigLocation = "/etc/nixos";
 
