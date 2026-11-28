@@ -8,16 +8,18 @@
       programs.steam.enable = true;
     };
 
-    hm = {pkgs, ...}: {
+    hm = {
+      pkgs,
+      unstable,
+      ...
+    }: {
       home.packages = with pkgs; [
         vlc
-        losslesscut-bin
 
         xournalpp
 
         # FIXME: Brave is currently removed from nixpkgs; use brave-origin once it becomes available again?
-        # brave
-        gnome-system-monitor
+        unstable.brave-origin
         discord
       ];
 
