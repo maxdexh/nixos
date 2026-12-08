@@ -26,8 +26,8 @@
         services.qemuGuest.enable = true;
 
         virtualisation.vmAllVariants.virtualisation = {
-          cores = 4;
-          memorySize = 8192; # 8 GiB
+          cores = 6;
+          memorySize = 12 * 1024;
         };
 
         virtualisation.vmVariantWithBootLoader = {
@@ -41,13 +41,13 @@
 
             fileSystems."/".autoResize = true;
 
-            diskSize = 50 * 1024; # 50 GiB
+            diskSize = 50 * 1024;
           };
         };
 
         virtualisation.vmVariant = {
           virtualisation = {
-            diskSize = 20 * 1024; # 20 GiB
+            diskSize = 20 * 1024;
           };
         };
       }
