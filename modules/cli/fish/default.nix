@@ -39,8 +39,19 @@
                 then lib.removePrefix "!" command
                 else "git ${command}";
             })
-            # TODO: Remove most of the git aliases and only use the abbrs
+            # TODO: Remove most of the git aliases and only use the abbrs;
+            # add aliases with spelled-out `git`
             config.programs.git.settings.alias
+          )
+          // (
+            let
+              repeat = n: s: lib.concatStrings (lib.replicate n s);
+              genCommands = lib.genList (n: {
+                name = repeat (n + 2) ".";
+                value = "cd " + repeat (n + 1) "../";
+              });
+            in
+              lib.listToAttrs (genCommands 4)
           );
 
         functions = {
