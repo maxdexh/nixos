@@ -4,6 +4,12 @@ Host github.com
   IdentitiesOnly true
   User git
 
+Host dev-desktop-eu-1.infra.rust-lang.org
+  Hostname dev-desktop-eu-1.infra.rust-lang.org
+  IdentityFile ~/.ssh/ghub
+  IdentitiesOnly true
+  User gh-maxdexh
+
 Host gitlab.com
   Hostname gitlab.com
   IdentityFile ~/.ssh/glab
