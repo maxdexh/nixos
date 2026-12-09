@@ -1,5 +1,7 @@
-{lib, ...}: {
-  hosts.cli-vm = {
+{lib, ...}: let
+  system-vm = system: {
+    inherit system;
+
     users.max = {
       nixos.user = {
         isNormalUser = true;
@@ -139,4 +141,7 @@
       personal = false;
     };
   };
+in {
+  hosts.cli-vm = system-vm "x86_64-linux";
+  hosts.cli-vm-aarch = system-vm "aarch64-linux";
 }
