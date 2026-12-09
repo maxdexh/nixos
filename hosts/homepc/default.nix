@@ -32,6 +32,7 @@
 
     tags = {
       basic = true;
+      systemd = true;
       cli = true;
       personal = true;
       fullDesktop = true;

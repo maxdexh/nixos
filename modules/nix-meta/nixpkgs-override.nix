@@ -1,4 +1,8 @@
-{inputs, ...}: let
+{
+  inputs,
+  lib,
+  ...
+}: let
   description = ''
     Replaces nixpkgs with this flake for the purposes of
     `import <nixpkgs>` (stable) and `nixpkgs#` (flakes).
@@ -18,10 +22,11 @@
   # TODO: Setup testing (`nix flake check`)
 
   common-cfg = {pkgs}: {
-    nix.registry.nixpkgs.to = assert inputs.self?packages; {
-      type = "path";
-      path = "${inputs.self}";
-    };
+    nix.registry.nixpkgs.to = assert inputs.self?packages;
+      lib.mkForce {
+        type = "path";
+        path = "${inputs.self}";
+      };
     # Sets <nixpkgs-base> to to the original packages for use by default.nix
     nix.nixPath = ["nixpkgs=flake:nixpkgs" "nixpkgs-base=${pkgs.path}"];
   };

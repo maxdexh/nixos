@@ -129,6 +129,7 @@
 
     tags = {
       basic = true;
+      systemd = true;
       cli = true;
       nixos = true;
 

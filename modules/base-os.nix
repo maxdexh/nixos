@@ -1,12 +1,16 @@
 {
+  parts.systemd = {
+    enableIf.tags.systemd = true;
+    nixos = {...}: {
+      # Bootloader.
+      boot.loader.systemd-boot.enable = true;
+      boot.loader.efi.canTouchEfiVariables = true;
+    };
+  };
+
   parts.base-os = {
     enableIf.tags.basic = true;
     nixos = {...}: {
-      # Bootloader.
-      # TODO: Consider moving
-      boot.loader.systemd-boot.enable = true;
-      boot.loader.efi.canTouchEfiVariables = true;
-
       # Set your time zone.
       time.timeZone = "Europe/Berlin";
 
