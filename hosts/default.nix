@@ -3,6 +3,6 @@
     ./fw13
     ./homepc
     ./cli-vm
-    ./docker-aarch
+    ./docker-nix
   ];
 }
