@@ -43,6 +43,10 @@
       };
       wayland.windowManager.hyprland = {
         enable = true;
+
+        # See hm 26.11 relnotes; this needs to be set when using UWSM
+        systemd.enable = false;
+
         extraConfig = /*lua*/ ''
           require("conf.hyprland")
           require("hosts.${host.name}.hyprland")
